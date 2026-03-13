@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<a href="/add/">Add Question</a>
+
+<ul>
+
+{% for question in questions %}
+
+<li>
+
+{{ question.title }}
+
+{% if question.completed %}
+(Done)
+{% endif %}
+
+<a href="/edit/{{question.id}}/">Edit</a>
+
+<a href="/delete/{{question.id}}/">Delete</a>
+
+<a href="/complete/{{question.id}}/">Complete</a>
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+{% endblock %}
